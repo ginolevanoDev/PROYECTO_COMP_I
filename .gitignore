@@ -25,3 +25,6 @@ __pycache__/
 .venv311/
 __pycache__/
 *.pyc
+
+# Modelo provisional de prueba de Streamlit
+modelo_prueba.pkl

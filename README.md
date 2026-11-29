@@ -214,3 +214,80 @@ Las siguientes tareas previstas son:
 - Evaluar los modelos mediante RMSE y R².
 - Comparar los resultados con un modelo de persistencia.
 - Evaluar las limitaciones derivadas del uso de potencia estimada y demanda sintética.
+
+
+
+## Aplicación Streamlit (HU-40)
+
+Se ha desarrollado una interfaz web inicial para el sistema de predicción energética de Aruba.
+
+### Ejecución
+
+Instalar las dependencias:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+Iniciar la aplicación:
+
+```bash
+python -m streamlit run app.py
+```
+
+La aplicación se abrirá en el navegador, normalmente en http://localhost:8501.
+
+### Modelo predictivo
+
+Por defecto, la aplicación intenta cargar `modelo_aruba_energia.pkl`.
+
+Si el archivo no existe, está vacío o no puede cargarse, se muestra un mensaje de error o aviso sin detener la aplicación.
+
+### Modo de prueba
+
+Mientras el modelo definitivo no esté disponible, se puede generar un modelo provisional con:
+
+```bash
+python scripts/crear_modelo_prueba.py
+```
+
+Este comando crea el archivo `modelo_prueba.pkl`, que está excluido de GitHub mediante `.gitignore`.
+
+Para utilizarlo, activar la casilla "Usar modelo provisional de prueba" en la aplicación.
+
+El modelo provisional siempre predice 1000 kW y se utiliza únicamente para comprobar el funcionamiento de la interfaz. No representa una predicción energética real.
+
+
+
+## Formulario de entrada manual (HU-41)
+
+Se ha desarrollado un formulario en la aplicación Streamlit
+para introducir datos meteorológicos manualmente.
+
+### Campos disponibles
+
+- Velocidad del viento (km/h).
+- Temperatura (°C).
+- Humedad relativa (%).
+
+Cada campo incluye unidades, valores permitidos y texto de ayuda.
+
+### Funcionamiento
+
+El botón "Predecir" envía los datos al modelo disponible.
+
+En modo de prueba, el formulario utiliza un modelo provisional
+que recibe las tres variables y devuelve siempre 1000 kW.
+
+Si no hay ningún modelo disponible, la aplicación muestra
+un aviso y no intenta realizar la predicción.
+
+### Limitaciones actuales
+
+El formulario utiliza tres variables provisionales.
+
+Cuando el equipo termine el modelo definitivo de Machine
+Learning, será necesario adaptar los campos y su orden
+al vector de entrada real del modelo.
+
+Las predicciones del modo de prueba no son reales.

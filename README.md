@@ -214,3 +214,45 @@ Las siguientes tareas previstas son:
 - Evaluar los modelos mediante RMSE y R².
 - Comparar los resultados con un modelo de persistencia.
 - Evaluar las limitaciones derivadas del uso de potencia estimada y demanda sintética.
+
+
+
+## Aplicación Streamlit (HU-40)
+
+Se ha desarrollado una interfaz web inicial para el sistema de predicción energética de Aruba.
+
+### Ejecución
+
+Instalar las dependencias:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+Iniciar la aplicación:
+
+```bash
+python -m streamlit run app.py
+```
+
+La aplicación se abrirá en el navegador, normalmente en http://localhost:8501.
+
+### Modelo predictivo
+
+Por defecto, la aplicación intenta cargar `modelo_aruba_energia.pkl`.
+
+Si el archivo no existe, está vacío o no puede cargarse, se muestra un mensaje de error o aviso sin detener la aplicación.
+
+### Modo de prueba
+
+Mientras el modelo definitivo no esté disponible, se puede generar un modelo provisional con:
+
+```bash
+python scripts/crear_modelo_prueba.py
+```
+
+Este comando crea el archivo `modelo_prueba.pkl`, que está excluido de GitHub mediante `.gitignore`.
+
+Para utilizarlo, activar la casilla "Usar modelo provisional de prueba" en la aplicación.
+
+El modelo provisional siempre predice 1000 kW y se utiliza únicamente para comprobar el funcionamiento de la interfaz. No representa una predicción energética real.

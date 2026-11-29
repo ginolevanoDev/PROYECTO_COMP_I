@@ -32,6 +32,7 @@ else:
     nombre_modelo = "modelo_aruba_energia.pkl"
 
 ruta_modelo = Path(__file__).resolve().parent / nombre_modelo
+modelo = None
 
 
 if not ruta_modelo.exists():
@@ -51,5 +52,50 @@ else:
 
     except Exception:
         st.error("No se ha podido cargar el modelo predictivo.")
+
+
+# Formulario de entrada manual (HU-41)
+st.subheader("Introducir datos meteorológicos")
+
+
+with st.form("formulario_manual"):
+
+    velocidad_viento = st.number_input(
+        "Velocidad del viento (km/h)",
+        min_value=0.0,
+        max_value=150.0,
+        value=20.0,
+        help="Introduce la velocidad del viento en kilómetros por hora."
+    )
+
+    temperatura = st.number_input(
+        "Temperatura (°C)",
+        min_value=15.0,
+        max_value=45.0,
+        value=28.0,
+        help="Introduce la temperatura en grados Celsius."
+    )
+
+    humedad = st.number_input(
+        "Humedad relativa (%)",
+        min_value=0.0,
+        max_value=100.0,
+        value=70.0,
+        help="Introduce la humedad relativa del aire."
+    )
+
+    boton_predecir = st.form_submit_button("Predecir")
+
+
+if boton_predecir:
+    if modelo is None or not hasattr(modelo, "predict"):
+        st.warning("No hay ningún modelo disponible para realizar la predicción.")
+
+    elif modo_prueba:
+        prediccion = modelo.predict([[velocidad_viento, temperatura, humedad]])[0]
+        st.success(f"Predicción de prueba: {prediccion:.2f} kW")
+
+    else:
+        st.info("La predicción real se conectará cuando esté definido el modelo definitivo.")
 
 

@@ -256,3 +256,38 @@ Este comando crea el archivo `modelo_prueba.pkl`, que está excluido de GitHub m
 Para utilizarlo, activar la casilla "Usar modelo provisional de prueba" en la aplicación.
 
 El modelo provisional siempre predice 1000 kW y se utiliza únicamente para comprobar el funcionamiento de la interfaz. No representa una predicción energética real.
+
+
+
+## Formulario de entrada manual (HU-41)
+
+Se ha desarrollado un formulario en la aplicación Streamlit
+para introducir datos meteorológicos manualmente.
+
+### Campos disponibles
+
+- Velocidad del viento (km/h).
+- Temperatura (°C).
+- Humedad relativa (%).
+
+Cada campo incluye unidades, valores permitidos y texto de ayuda.
+
+### Funcionamiento
+
+El botón "Predecir" envía los datos al modelo disponible.
+
+En modo de prueba, el formulario utiliza un modelo provisional
+que recibe las tres variables y devuelve siempre 1000 kW.
+
+Si no hay ningún modelo disponible, la aplicación muestra
+un aviso y no intenta realizar la predicción.
+
+### Limitaciones actuales
+
+El formulario utiliza tres variables provisionales.
+
+Cuando el equipo termine el modelo definitivo de Machine
+Learning, será necesario adaptar los campos y su orden
+al vector de entrada real del modelo.
+
+Las predicciones del modo de prueba no son reales.

@@ -10,6 +10,9 @@ paths:
   readings: data/raw/train_aruba_lecturas.json
   clean: data/interim/clean.parquet
   model: modelo_aruba_energia.pkl
+  # HU-71: dataset de modelado (una fila por instante) y corte train/test común a todos los modelos
+  modeling: data/processed/dataset_modelado.parquet
+  split: reports/metrics/split.json
   # HU-21 (RF-02): fuentes externas
   era5: data/external/datos_meteo.csv
   equipment: data/external/equipment_installed.json

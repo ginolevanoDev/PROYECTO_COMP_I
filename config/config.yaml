@@ -1,0 +1,81 @@
+# Fuente única de parámetros del proyecto (RNF-08).
+# Las rutas son relativas a la raíz del repositorio.
+
+paths:
+  raw: data/raw
+  external: data/external
+  interim: data/interim
+  processed: data/processed
+  stations: data/raw/aruba_stations.json
+  readings: data/raw/train_aruba_lecturas.json
+  clean: data/interim/clean.parquet
+  model: modelo_aruba_energia.pkl
+  # HU-21 (RF-02): fuentes externas
+  era5: data/external/datos_meteo.csv
+  equipment: data/external/equipment_installed.json
+  # Serie real de demanda (CSV con columnas timestamp en UTC y demanda_kw). Hoy no existe:
+  # mientras no esté, load_or_build_demand construye la demanda sintética.
+  demand: data/external/demanda.csv
+
+# HU-21 (RF-02): reanálisis ERA5
+era5:
+  # Punto de la rejilla (0,25°) más cercano a Vader Piet (12,474 N, -69,891 W), a 12,2 km.
+  point: [12.5, -70.0]
+
+time:
+  freq: 5min
+  tz: America/Aruba
+  # El EDA (§4.1) muestra que las marcas de las estaciones están en hora local
+  # etiquetadas como "Z": el UV solo cuadra con el sol (r = 0,99) sumando +4 h.
+  station_utc_offset_h: 4
+  horizon_min: 15
+
+# Rangos físicos admisibles (EDA §2.3). Fuera de rango -> NaN (RF-03, RF-16).
+validation_ranges:
+  temperature_c: [15, 45]
+  humidity_pct: [0, 100]
+  wind_speed_kmh: [0, 150]
+  wind_direction_deg: [0, 360]
+  pressure_hpa: [980, 1040]
+  precipitation_mm: [0, 200]
+  visibility_km: [0, 50]
+  uv_index: [0, 16]
+
+cleaning:
+  # Outliers por IQR, calculados por estación. Se usa k = 3 y no 1,5 porque con
+  # 1,5 el EDA marcaba miles de rachas legítimas. La precipitación se excluye:
+  # casi siempre es 0 y cualquier lluvia saldría como outlier.
+  outlier_columns: [temperature_c, humidity_pct, wind_speed_kmh, pressure_hpa, visibility_km]
+  iqr_k: 3.0
+  # Huecos de hasta 3 pasos (15 min) se interpolan; los más largos quedan en NaN.
+  max_interp_steps: 3
+  # HU-20: un pico en estas columnas mientras llueve es real, no un fallo de sensor
+  # (247 de 249 picos de visibilidad coinciden con precipitation_mm > 0).
+  rain_explained_columns: [visibility_km]
+  # EDA §8: temperatura en contrafase con el sol y presión que no baja con la altitud.
+  unreliable_columns: [temperature_c, pressure_hpa]
+
+thresholds:
+  # RF-13: la profesora confirmó (27/10/2026) que los 500 kW son por turbina.
+  # predict.py compara potencia_parque / n_turbines con este valor
+  # (10 turbinas -> 5000 kW en el parque).
+  alert_kw_per_turbine: 500
+
+# HU-21 (RF-02): demanda eléctrica. No hay serie real: perfil sintético documentado como
+# supuesto en docs/design/inventario_fuentes.md. Media y pico de equipment_installed.json
+# (load_demand_2026: 121 MW y 172 MW), en kW como el resto de potencias.
+demand:
+  mean_kw: 121000
+  peak_kw: 172000
+  weekend_factor: 0.93   # sábado y domingo
+  noise: 0.02            # ruido normal relativo, con la semilla `seed`
+
+# HU-24 (RF-05): calibración de la potencia del parque frente a la producción real.
+calibration:
+  # Factor de capacidad real de 2025 (53,0 %, historical_figures.json) entre el que da la
+  # curva con ERA5 de enero a octubre de 2026 (69,9 %): 0,758. Recoge pérdidas por estela,
+  # disponibilidad y curtailment, que la curva de una turbina aislada no ve. Es un valor fijo:
+  # no se recalcula en el código (ver docs/design/inventario_fuentes.md).
+  wind_cf_factor: 0.76
+
+seed: 42

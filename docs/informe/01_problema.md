@@ -41,13 +41,31 @@ Detalle de nulos y duplicados en `docs/design/informe_calidad.md`. Descripción 
 
 ## 1.4 Variables del modelo
 
-La lista de variables (`f_*`) la define la HU-71, en `docs/design/features.md`, y se escribirá aquí cuando esté publicada.
+El dataset de modelado (`data/processed/dataset_modelado.parquet`, HU-71) tiene **una fila por instante**: se agregan las 12 estaciones porque `park_kw` vale lo mismo en todas y, con 12 filas por instante, cada ejemplo se repetiría 12 veces. Quedan **26.185 filas** y **55 variables** `f_*`, todas calculadas solo con información hasta el instante t. La definición completa de cada una está en `docs/design/features.md`.
 
-**Variables que no deben usarse como entrada** (fuga de información, porque se calculan con el mismo método que el objetivo): `ws_buje_ms`, `rho`, `park_kw_curva` y `kw_por_turbina`. Si se usan `ws100_ms`, `u100`, `v100`, `alpha`, `t2m` o `sp`, hay que declararlo.
+| Grupo | Variables |
+|---|---|
+| Potencia del parque | Valor en t y retardos de 5 a 60 minutos, media, desviación y rango de las últimas 15, 30 y 60 minutos, y cambio frente a 5 y 15 minutos antes (rampa en curso) |
+| Viento ERA5 a 100 m | Los mismos retardos y estadísticos, cambio del viento y dirección en seno y coseno |
+| Demanda (sintética) | Valor en t y retardos |
+| Estaciones | Viento medio de las 12 estaciones en t y 5 minutos antes |
+| Calendario | Hora local en seno y coseno, día de la semana y fin de semana |
+| Radiación | UV medio de las estaciones, que sustituye a `ssrd` |
+
+**Objetivos:** `y_t5`, `y_t10`, `y_t15` e `y_t20`. El principal es `y_t15`.
+
+**Excluidas (fuga de información):** `ws_buje_ms`, `park_kw_curva`, `kw_por_turbina` y `rho`, porque se calculan con el mismo viento ERA5 que da `park_kw`. También se excluyen `temperature_c` y `pressure_hpa` (poco fiables), y `precipitation_mm` y `visibility_km` (casi constantes).
+
+**Declaración:** las variables de viento ERA5 a 100 m (`f_ws100_ms_*`) son entradas del cálculo de `park_kw`. Se usan como variables del modelo y se declara aquí, como exige el aviso del ETL.
 
 ## 1.5 Esquema de validación
 
-- **Reparto cronológico:** 80 % para entrenar y 20 % para test (`dividir_train_test` en `src/models/split.py`). Nunca se mezclan los datos al azar.
-- **Validación cruzada temporal:** `TimeSeriesSplit` con 5 bloques y un margen (`gap`) de 3 pasos, para que ninguna fila de validación use información del futuro de la de entrenamiento.
+- **Reparto cronológico:** 80 % para entrenar (20.947 filas, del 01/04 al 12/06/2026) y 20 % para test (5.238 filas, del 12/06 al 01/07/2026). El corte está en `reports/metrics/split.json`. Entre los dos conjuntos hay un margen de 15 minutos, para que ninguna fila de entrenamiento use información del futuro.
+- **Validación cruzada temporal:** `TimeSeriesSplit` con 5 bloques y un margen (`gap`) de 3 pasos.
 - **El test no se usa para decidir.** Los hiperparámetros y la elección del modelo se hacen solo con entrenamiento y validación. El test se mira una vez, al final.
-- **Resultados** en `reports/metrics/<modelo>.json`, con las mismas métricas para todos los modelos (HU-69), para poder compararlos de forma justa en la HU-36.
+- **Resultados** en `reports/metrics/<modelo>.json`, con las mismas métricas para todos los modelos (HU-69), para compararlos de forma justa en la HU-36.
+- **Referencia:** la persistencia da un RMSE de test de 275 kW a t+15.
+
+## 1.6 Limitación que hay que declarar
+
+`park_kw` sale de ERA5 horario, interpolado linealmente a 5 minutos. El valor de un instante intermedio ya contiene parte de la hora siguiente, lo que hace la serie muy suave y fácil de extrapolar. Favorece a todos los modelos por igual y no cambia la comparación, pero con potencia medida (SCADA) los errores serían mayores.

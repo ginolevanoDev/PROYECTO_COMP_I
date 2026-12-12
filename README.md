@@ -291,3 +291,139 @@ Learning, será necesario adaptar los campos y su orden
 al vector de entrada real del modelo.
 
 Las predicciones del modo de prueba no son reales.
+
+
+
+
+## Sprint 3 - HU-31 y HU-42
+
+Durante el Sprint 3 se ha desarrollado un modelo de referencia de persistencia y se ha ampliado la aplicación Streamlit para visualizar el balance energético previsto a 15 minutos.
+
+### HU-31 - Modelo de referencia de persistencia
+
+Se ha implementado un modelo de persistencia que utiliza la potencia eólica actual como predicción para los siguientes 15 minutos.
+
+**Fórmula utilizada:**
+
+`potencia_predicha(t+15) = potencia_actual(t)`
+
+**Funcionalidades implementadas:**
+
+- Lectura del dataset energético `data/processed/dataset_5min.parquet`.
+- Eliminación de potencias duplicadas por instante temporal, debido a la existencia de 12 estaciones meteorológicas.
+- Generación de predicciones para un horizonte de 15 minutos.
+- Comparación entre la potencia predicha y la potencia correspondiente al instante futuro.
+- División cronológica de los datos en entrenamiento y evaluación, reutilizando `dividir_train_test()`.
+- Cálculo de las métricas RMSE y R² sobre el conjunto de evaluación.
+- Almacenamiento de los resultados en un archivo JSON.
+
+**Resultados obtenidos:**
+
+| Métrica | Resultado |
+|---|---|
+| RMSE | 275,04 kW |
+| R² | 0,99199 |
+| Predicciones evaluadas | 5.238 |
+
+**Archivos desarrollados:**
+
+- `src/models/persistence.py`: funciones del modelo de persistencia.
+- `scripts/run_persistencia.py`: ejecución de la evaluación y guardado de resultados.
+- `tests/funcionales/test_rf10_persistencia.py`: pruebas automáticas.
+- `reports/persistencia_hu31.json`: métricas de referencia.
+
+**Ejecución:**
+
+`python scripts/run_persistencia.py`
+
+**Pruebas realizadas:**
+
+- 3 pruebas automáticas superadas.
+- Comprobación de la eliminación de registros duplicados.
+- Comprobación de las predicciones a 15 minutos.
+- Comprobación de la detección de potencias inconsistentes.
+
+**Limitaciones:**
+
+- La potencia del parque eólico es estimada a partir de datos ERA5 y no corresponde a mediciones reales de generación.
+- El modelo de persistencia sirve como referencia para comparar los futuros modelos de Machine Learning.
+- El buen resultado obtenido debe interpretarse teniendo en cuenta que los datos meteorológicos se han interpolado temporalmente.
+
+### HU-42 - Visualización de predicción, demanda y déficit energético
+
+Se ha ampliado la aplicación web Streamlit para mostrar el balance energético previsto a 15 minutos.
+
+**Funcionalidades implementadas:**
+
+- Incorporación de un campo para introducir manualmente la demanda esperada en kW.
+- Visualización de la potencia eólica prevista.
+- Visualización de la demanda esperada.
+- Cálculo de la demanda no cubierta por generación eólica.
+- Presentación de los tres resultados mediante `st.metric()`.
+- Formato numérico español con separadores de miles y comas decimales.
+- Separación del cálculo del balance en una función independiente para facilitar las pruebas.
+
+**Fórmula utilizada:**
+
+`deficit_kw = demanda_esperada_kw - potencia_prevista_kw`
+
+Un resultado positivo indica demanda no cubierta por generación eólica. Un resultado negativo indica excedente eólico.
+
+**Archivos desarrollados o modificados:**
+
+- `app.py`: ampliación del formulario y visualización del balance energético.
+- `src/app/balance.py`: función `calcular_deficit()`.
+- `tests/funcionales/test_rf17_balance.py`: pruebas automáticas del cálculo.
+
+**Ejecución:**
+
+`python -m streamlit run app.py`
+
+Para utilizar el modo provisional, se debe generar previamente el modelo de prueba mediante `python scripts/crear_modelo_prueba.py`, si todavía no existe.
+
+**Pruebas realizadas:**
+
+- 4 pruebas automáticas superadas.
+- Comprobación del déficit positivo.
+- Comprobación del balance igual a cero.
+- Comprobación del excedente eólico.
+- Comprobación de operaciones con valores decimales.
+- Pruebas manuales en la aplicación Streamlit.
+- Comprobación de que los indicadores se actualizan al modificar la demanda esperada.
+
+**Ejemplo de funcionamiento provisional:**
+
+| Indicador | Valor |
+|---|---|
+| Potencia prevista | 1.000,00 kW |
+| Demanda esperada | 150.000,00 kW |
+| Demanda no cubierta por eólica | 149.000,00 kW |
+
+**Prueba de rendimiento provisional:**
+
+Se ha medido el tiempo de cálculo de una predicción con el modelo provisional y del balance energético.
+
+- Tiempo obtenido: 0,005352 segundos.
+- Tiempo máximo requerido: 2 segundos.
+- Resultado de esta comprobación provisional: satisfactorio.
+
+**Limitaciones:**
+
+- El modelo provisional devuelve siempre una potencia de 1.000 kW.
+- La demanda esperada se introduce manualmente.
+- El valor inicial de 121.000 kW corresponde a la demanda media sintética configurada en el proyecto.
+- La demanda no cubierta por eólica no representa el déficit eléctrico total de Aruba, ya que no incluye otras fuentes de generación.
+- Está pendiente integrar el modelo predictivo definitivo y sus variables de entrada.
+- El requisito de respuesta máxima de 2 segundos deberá comprobarse de nuevo con el modelo definitivo y el funcionamiento completo de la aplicación.
+
+### Validación general del Sprint 3
+
+Se ha ejecutado la batería completa de pruebas del proyecto mediante:
+
+`python -m pytest -v`
+
+**Resultado:** 64 pruebas superadas, 0 fallidas y 8 advertencias existentes de Pandas.
+
+Las HU-31 y HU-42 incorporan un total de 7 pruebas automáticas nuevas.
+
+Las funcionalidades de referencia y visualización provisional están implementadas y probadas. La integración con el modelo definitivo queda pendiente del desarrollo del equipo de Machine Learning.

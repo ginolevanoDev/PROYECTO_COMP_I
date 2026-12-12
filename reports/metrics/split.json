@@ -1,0 +1,11 @@
+{
+  "proporcion_train": 0.8,
+  "horizonte_min": 15,
+  "fecha_corte": "2026-06-12T20:50:00+00:00",
+  "filas_train": 20947,
+  "filas_test": 5238,
+  "train_inicio": "2026-04-01T03:00:00+00:00",
+  "train_fin": "2026-06-12T20:30:00+00:00",
+  "test_inicio": "2026-06-12T20:50:00+00:00",
+  "test_fin": "2026-07-01T01:15:00+00:00"
+}

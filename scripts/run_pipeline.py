@@ -1,5 +1,5 @@
 
-"""HU-04: ejecuta el ETL completo con un único comando."""
+"""HU-04: ejecuta el ETL completo con un único comando (y el dataset de modelado de HU-71)."""
 
 import subprocess
 import sys
@@ -12,6 +12,7 @@ def main():
     scripts = [
         "run_etl.py",
         "run_integracion_5min.py",
+        "run_features.py",
     ]
 
     for script in scripts:

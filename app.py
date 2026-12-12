@@ -2,6 +2,17 @@
 import pickle
 import streamlit as st
 from pathlib import Path
+from src.app.balance import calcular_deficit
+
+
+def formatear_kw(valor):
+    """Da formato español a una potencia en kW."""
+    numero = f"{valor:,.2f}"
+    numero = numero.replace(",", "_")
+    numero = numero.replace(".", ",")
+    numero = numero.replace("_", ".")
+    return f"{numero} kW"
+
 
 # Configuración de la página
 st.set_page_config(
@@ -84,7 +95,20 @@ with st.form("formulario_manual"):
         help="Introduce la humedad relativa del aire."
     )
 
+
+    # Demanda esperada provisional (HU-42)
+    demanda_esperada = st.number_input(
+        "Demanda esperada (kW)",
+        min_value=0.0,
+        max_value=500000.0,
+        value=121000.0,
+        step=1000.0,
+        help="Valor provisional para probar la visualización del déficit."
+    )
+
+
     boton_predecir = st.form_submit_button("Predecir")
+
 
 
 if boton_predecir:
@@ -93,9 +117,27 @@ if boton_predecir:
 
     elif modo_prueba:
         prediccion = modelo.predict([[velocidad_viento, temperatura, humedad]])[0]
-        st.success(f"Predicción de prueba: {prediccion:.2f} kW")
+
+        # Calculamos el déficit energético.
+        deficit = calcular_deficit(demanda_esperada, prediccion)
+
+        # Mostramos los resultados de la HU-42.
+        st.subheader("Balance energético previsto a 15 minutos")
+        st.info("Resultados provisionales de prueba, no predicciones reales.")
+
+        col1, col2, col3 = st.columns(3)
+
+        with col1:
+            st.metric("Potencia prevista", formatear_kw(prediccion))
+
+        with col2:
+            st.metric("Demanda esperada", formatear_kw(demanda_esperada))
+
+        with col3:
+            st.metric("Demanda no cubierta por eólica", formatear_kw(deficit))
 
     else:
         st.info("La predicción real se conectará cuando esté definido el modelo definitivo.")
+
 
 

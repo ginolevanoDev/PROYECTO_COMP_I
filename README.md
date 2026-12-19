@@ -427,3 +427,124 @@ Se ha ejecutado la batería completa de pruebas del proyecto mediante:
 Las HU-31 y HU-42 incorporan un total de 7 pruebas automáticas nuevas.
 
 Las funcionalidades de referencia y visualización provisional están implementadas y probadas. La integración con el modelo definitivo queda pendiente del desarrollo del equipo de Machine Learning.
+
+
+
+### HU-70 - Modelo predictivo LSTM con PyTorch
+
+Se ha implementado un tercer modelo de Machine Learning basado en una red neuronal recurrente LSTM (*Long Short-Term Memory*) utilizando PyTorch. Su objetivo es predecir la potencia eólica del parque de Aruba con un horizonte de 15 minutos, empleando información meteorológica, temporal y de potencia de los instantes anteriores.
+
+**Funcionalidades implementadas:**
+
+- Implementación de una arquitectura LSTM en PyTorch, compatible con ejecución en CPU.
+- Preparación de secuencias temporales a partir del dataset procesado con frecuencia de 5 minutos.
+- Predicción de la potencia eólica (`park_kw`) con un horizonte de 15 minutos.
+- Normalización de variables mediante `StandardScaler`, ajustado exclusivamente con los datos de entrenamiento.
+- División temporal de los datos en entrenamiento, validación y test, respetando la separación cronológica.
+- Búsqueda y comparación de hiperparámetros utilizando únicamente el conjunto de validación.
+- Entrenamiento con optimizador Adam, función de pérdida MSE y *early stopping*.
+- Evaluación mediante MAE, RMSE y R².
+- Comparación con el modelo de referencia de persistencia.
+- Exportación del modelo entrenado en formato `.pkl`.
+- Generación de seis gráficos para analizar el entrenamiento y las predicciones.
+
+**Arquitectura seleccionada:**
+
+Se realizaron ocho experimentos iniciales con distintas combinaciones de ventanas temporales, unidades LSTM, número de capas y tasas de aprendizaje. Posteriormente, se ampliaron los entrenamientos de los dos mejores candidatos.
+
+La arquitectura definitiva se seleccionó por su rendimiento en validación:
+
+| Hiperparámetro | Valor |
+|---|---|
+| Arquitectura | LSTM |
+| Framework | PyTorch |
+| Ventana temporal | 12 registros (60 minutos) |
+| Variables de entrada | 6 |
+| Unidades LSTM | 32 |
+| Capas LSTM | 1 |
+| Learning rate | 0.001 |
+| Batch size | 128 |
+| Optimizador | Adam |
+| Función de pérdida | MSE |
+| Épocas máximas | 100 |
+| Paciencia de early stopping | 10 |
+| Mejor época | 75 |
+| Épocas ejecutadas | 85 |
+| Horizonte de predicción | 15 minutos |
+
+Las variables de entrada son `park_kw`, `ws100_ms`, `u100`, `v100`, `hora_sin` y `hora_cos`.
+
+**Preparación de datos:**
+
+Se utiliza el archivo `data/processed/dataset_5min.parquet`, eliminando los registros duplicados por instante temporal para construir una única serie cronológica.
+
+La división sigue las fechas oficiales definidas en `reports/metrics/split.json`.
+
+Dentro del periodo de entrenamiento se reserva una parte final para validación temporal. El conjunto de test se mantiene separado y no participa en la selección de los hiperparámetros ni de la mejor época.
+
+**Resultados obtenidos:**
+
+La evaluación final produjo los siguientes resultados:
+
+| Métrica | Ajuste | Validación | Test |
+|---|---:|---:|---:|
+| MAE (kW) | 66.89 | 96.12 | 101.21 |
+| RMSE (kW) | 109.55 | 144.75 | 156.41 |
+| R² | 0.9997 | 0.9986 | 0.9974 |
+
+**Comparación con persistencia en test:**
+
+| Métrica | LSTM | Persistencia |
+|---|---:|---:|
+| MAE (kW) | 101.21 | 197.05 |
+| RMSE (kW) | 156.41 | 275.04 |
+| R² | 0.9974 | 0.9920 |
+
+La LSTM consiguió una reducción del **43.13 % en RMSE** respecto al modelo de persistencia sobre el conjunto de test.
+
+Las predicciones muestran una elevada correspondencia con los valores de referencia, aunque se observan errores mayores durante determinadas variaciones rápidas de potencia.
+
+La variable `park_kw` procede del dataset procesado del proyecto y representa potencia estimada. Por tanto, las métricas obtenidas no deben interpretarse como una validación sobre mediciones reales de producción.
+
+**Gráficos generados:**
+
+Se han generado seis gráficos en `reports/figures/lstm/`:
+
+1. `01_curvas_aprendizaje.png`: evolución del MSE de entrenamiento y validación.
+2. `02_serie_temporal_test.png`: comparación temporal entre referencia, LSTM y persistencia.
+3. `03_real_vs_predicho.png`: valores reales frente a predichos.
+4. `04_residuos.png`: análisis de los errores de predicción.
+5. `05_distribucion_errores.png`: distribución de los residuos de LSTM y persistencia.
+6. `06_comparacion_metricas.png`: comparación de MAE y RMSE en test.
+
+**Archivos desarrollados o modificados:**
+
+- `src/models/lstm.py`: arquitectura, preparación de secuencias, normalización, entrenamiento y predicción.
+- `scripts/probar_lstm.py`: experimento inicial.
+- `scripts/buscar_hiperparametros_lstm.py`: búsqueda de ocho configuraciones.
+- `scripts/afinar_finalistas_lstm.py`: comparación ampliada de los dos finalistas.
+- `scripts/evaluar_lstm_final.py`: entrenamiento seleccionado, evaluación y exportación del modelo.
+- `scripts/graficos_lstm.py`: generación de los seis gráficos.
+- `models/lstm_final.pkl`: modelo entrenado y serializado.
+- `reports/metrics/lstm_final.json`: métricas e historial del modelo final.
+- `reports/metrics/lstm_busqueda.csv`: resultados de la búsqueda inicial.
+- `reports/metrics/lstm_finalistas.csv`: resultados de los finalistas.
+- `reports/predictions/lstm_test_predictions.csv`: predicciones del conjunto de test.
+- `requirements.txt`: incorporación de PyTorch.
+
+**Ejecución:**
+
+Para reproducir los experimentos, partiendo del dataset procesado y de las dependencias instaladas:
+
+1. Búsqueda inicial: `python scripts/buscar_hiperparametros_lstm.py`
+2. Ajuste de finalistas: `python scripts/afinar_finalistas_lstm.py`
+3. Evaluación del modelo seleccionado: `python scripts/evaluar_lstm_final.py`
+4. Generación de gráficos: `python scripts/graficos_lstm.py`
+
+La ejecución se ha realizado utilizando PyTorch en CPU.
+
+El modelo exportado se ha cargado satisfactoriamente desde un proceso independiente de Python y se ha comprobado que permite realizar inferencias sin repetir el entrenamiento. Para cargar el archivo `.pkl` se necesita disponer del módulo `src.models.lstm` y de las dependencias compatibles.
+
+**Estado de la HU-70:**
+
+La implementación, búsqueda de hiperparámetros, evaluación, generación de gráficos y exportación del modelo están realizadas. La integración con los demás modelos predictivos y la aplicación principal es una tarea independiente que debe coordinarse con el equipo.

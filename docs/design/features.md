@@ -46,9 +46,16 @@ hueco de 15 min entre train y test.
 | | `f_dia_semana`, `f_fin_de_semana` | 0 = lunes; 1 si sábado o domingo |
 | Radiación (HU-27) | `f_uv_medio` | UV medio de las estaciones. **Sustituye a `ssrd`**, que `datos_meteo.csv` no trae |
 
-Las variables de HU-27 usan una versión provisional dentro de `src/feature/build.py` mientras no esté
-`src/feature/temporales.py`. Cuando Iván lo suba con la firma `añadir_temporales(df) -> df`, se usará el suyo
-automáticamente.
+Las variables de HU-27 las calcula `src/feature/temporales.py::añadir_temporales(df) -> df`, que `src/feature/build.py`
+usa automáticamente (su versión provisional ya no se ejecuta y da exactamente los mismos valores). Codificación elegida:
+
+- **Hora en seno y coseno**, en hora local de Aruba (`time.tz` de `config.yaml`, UTC−4 todo el año). Con la hora como
+  número de 0 a 23, el modelo vería las 23:55 y las 00:00 como extremos opuestos; en el círculo quedan juntas.
+- **Día de la semana y fin de semana en hora local**: el sábado a las 02:00 UTC todavía es viernes en Aruba, y es el
+  día local el que marca el consumo.
+- **Radiación con el UV medio de las estaciones**: `ssrd` de ERA5 no es utilizable (el 24,8 % de los valores son
+  negativos), y el UV sigue al sol una vez corregido el desfase de +4 h (EDA §4.1). Se recorta a 0 por si llegara
+  algún valor negativo; en el dataset actual no hay ninguno.
 
 ## Variables excluidas
 

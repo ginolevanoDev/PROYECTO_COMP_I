@@ -1,0 +1,118 @@
+{
+  "configuracion": {
+    "ventana": 12,
+    "unidades": 32,
+    "capas": 1,
+    "lr": 0.001,
+    "batch_size": 128,
+    "epocas_maximas": 20,
+    "paciencia": 10
+  },
+  "rmse_validacion_kw": 208.82420349121094,
+  "rmse_persistencia_validacion_kw": 253.88783264160156,
+  "skill_validacion": 0.17749424492509758,
+  "mejor_epoca": 18,
+  "tiempo_entrenamiento_s": 27.386434500000178,
+  "historial": [
+    {
+      "epoca": 1,
+      "mse_train": 0.14478966894723164,
+      "mse_validacion": 0.006798286821898826
+    },
+    {
+      "epoca": 2,
+      "mse_train": 0.003276053935614909,
+      "mse_validacion": 0.005650953561123289
+    },
+    {
+      "epoca": 3,
+      "mse_train": 0.0027558886459190706,
+      "mse_validacion": 0.004981201618771752
+    },
+    {
+      "epoca": 4,
+      "mse_train": 0.002554502383387315,
+      "mse_validacion": 0.004691007736167446
+    },
+    {
+      "epoca": 5,
+      "mse_train": 0.002381546347225775,
+      "mse_validacion": 0.004203167259021989
+    },
+    {
+      "epoca": 6,
+      "mse_train": 0.0022165005637689505,
+      "mse_validacion": 0.003818724092978817
+    },
+    {
+      "epoca": 7,
+      "mse_train": 0.0020549316516048073,
+      "mse_validacion": 0.003510209175127206
+    },
+    {
+      "epoca": 8,
+      "mse_train": 0.0018855706312448334,
+      "mse_validacion": 0.003122630478435552
+    },
+    {
+      "epoca": 9,
+      "mse_train": 0.0017153221790806822,
+      "mse_validacion": 0.0028561557846610835
+    },
+    {
+      "epoca": 10,
+      "mse_train": 0.001517272004031811,
+      "mse_validacion": 0.002394536378989876
+    },
+    {
+      "epoca": 11,
+      "mse_train": 0.0013039152231820806,
+      "mse_validacion": 0.002081321221632593
+    },
+    {
+      "epoca": 12,
+      "mse_train": 0.0011527453421568605,
+      "mse_validacion": 0.001768847309872111
+    },
+    {
+      "epoca": 13,
+      "mse_train": 0.0009731007948783368,
+      "mse_validacion": 0.0014354089779703458
+    },
+    {
+      "epoca": 14,
+      "mse_train": 0.0008982451265264179,
+      "mse_validacion": 0.0013034087657351984
+    },
+    {
+      "epoca": 15,
+      "mse_train": 0.0008339581524482222,
+      "mse_validacion": 0.0013156702431848357
+    },
+    {
+      "epoca": 16,
+      "mse_train": 0.0007796298056672379,
+      "mse_validacion": 0.0011186652904875089
+    },
+    {
+      "epoca": 17,
+      "mse_train": 0.0007408864100478573,
+      "mse_validacion": 0.0013962983554676577
+    },
+    {
+      "epoca": 18,
+      "mse_train": 0.0006840004895780318,
+      "mse_validacion": 0.0010185246891886584
+    },
+    {
+      "epoca": 19,
+      "mse_train": 0.0006678745729902526,
+      "mse_validacion": 0.001138105199134023
+    },
+    {
+      "epoca": 20,
+      "mse_train": 0.00061812450770776,
+      "mse_validacion": 0.0010453420180324086
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+[NbConvertApp] Converting notebook notebooks/modelo_1_mlp.ipynb to notebook
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[NbConvertApp] Writing 276682 bytes to notebooks/modelo_1_mlp_verificacion_2.ipynb
+      134.66 real       922.62 user        13.39 sys
+           348585984  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1009083  page reclaims
+                5668  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                1392  messages sent
+                1388  messages received
+                  12  signals received
+               30005  voluntary context switches
+              569787  involuntary context switches
+          5379520407  instructions retired
+          2182188196  cycles elapsed
+            65110544  peak memory footprint

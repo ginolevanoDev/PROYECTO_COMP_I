@@ -1,0 +1,132 @@
+Muestras de ajuste: 17801
+Muestras de validacion: 3143
+Muestras de test: 5238
+Epoca 1/100 | Train: 0.144790 | Validacion: 0.006798
+Epoca 2/100 | Train: 0.003276 | Validacion: 0.005651
+Epoca 3/100 | Train: 0.002756 | Validacion: 0.004981
+Epoca 4/100 | Train: 0.002555 | Validacion: 0.004691
+Epoca 5/100 | Train: 0.002382 | Validacion: 0.004203
+Epoca 6/100 | Train: 0.002217 | Validacion: 0.003819
+Epoca 7/100 | Train: 0.002055 | Validacion: 0.003510
+Epoca 8/100 | Train: 0.001886 | Validacion: 0.003123
+Epoca 9/100 | Train: 0.001715 | Validacion: 0.002856
+Epoca 10/100 | Train: 0.001517 | Validacion: 0.002395
+Epoca 11/100 | Train: 0.001304 | Validacion: 0.002081
+Epoca 12/100 | Train: 0.001153 | Validacion: 0.001769
+Epoca 13/100 | Train: 0.000973 | Validacion: 0.001435
+Epoca 14/100 | Train: 0.000898 | Validacion: 0.001303
+Epoca 15/100 | Train: 0.000834 | Validacion: 0.001316
+Epoca 16/100 | Train: 0.000780 | Validacion: 0.001119
+Epoca 17/100 | Train: 0.000741 | Validacion: 0.001396
+Epoca 18/100 | Train: 0.000684 | Validacion: 0.001019
+Epoca 19/100 | Train: 0.000668 | Validacion: 0.001138
+Epoca 20/100 | Train: 0.000618 | Validacion: 0.001045
+Epoca 21/100 | Train: 0.000570 | Validacion: 0.001010
+Epoca 22/100 | Train: 0.000527 | Validacion: 0.000957
+Epoca 23/100 | Train: 0.000555 | Validacion: 0.001111
+Epoca 24/100 | Train: 0.000509 | Validacion: 0.000819
+Epoca 25/100 | Train: 0.000495 | Validacion: 0.000909
+Epoca 26/100 | Train: 0.000471 | Validacion: 0.000807
+Epoca 27/100 | Train: 0.000467 | Validacion: 0.000945
+Epoca 28/100 | Train: 0.000481 | Validacion: 0.000902
+Epoca 29/100 | Train: 0.000458 | Validacion: 0.000836
+Epoca 30/100 | Train: 0.000448 | Validacion: 0.000731
+Epoca 31/100 | Train: 0.000443 | Validacion: 0.000927
+Epoca 32/100 | Train: 0.000446 | Validacion: 0.000710
+Epoca 33/100 | Train: 0.000428 | Validacion: 0.000780
+Epoca 34/100 | Train: 0.000418 | Validacion: 0.001622
+Epoca 35/100 | Train: 0.000467 | Validacion: 0.000673
+Epoca 36/100 | Train: 0.000419 | Validacion: 0.000693
+Epoca 37/100 | Train: 0.000435 | Validacion: 0.000685
+Epoca 38/100 | Train: 0.000410 | Validacion: 0.000798
+Epoca 39/100 | Train: 0.000409 | Validacion: 0.000674
+Epoca 40/100 | Train: 0.000395 | Validacion: 0.000624
+Epoca 41/100 | Train: 0.000380 | Validacion: 0.000841
+Epoca 42/100 | Train: 0.000413 | Validacion: 0.000683
+Epoca 43/100 | Train: 0.000385 | Validacion: 0.000628
+Epoca 44/100 | Train: 0.000388 | Validacion: 0.000575
+Epoca 45/100 | Train: 0.000389 | Validacion: 0.000868
+Epoca 46/100 | Train: 0.000375 | Validacion: 0.001014
+Epoca 47/100 | Train: 0.000364 | Validacion: 0.000763
+Epoca 48/100 | Train: 0.000357 | Validacion: 0.000756
+Epoca 49/100 | Train: 0.000377 | Validacion: 0.000989
+Epoca 50/100 | Train: 0.000349 | Validacion: 0.000706
+Epoca 51/100 | Train: 0.000336 | Validacion: 0.000709
+Epoca 52/100 | Train: 0.000337 | Validacion: 0.000561
+Epoca 53/100 | Train: 0.000336 | Validacion: 0.000599
+Epoca 54/100 | Train: 0.000343 | Validacion: 0.000578
+Epoca 55/100 | Train: 0.000321 | Validacion: 0.000601
+Epoca 56/100 | Train: 0.000322 | Validacion: 0.000520
+Epoca 57/100 | Train: 0.000337 | Validacion: 0.000604
+Epoca 58/100 | Train: 0.000321 | Validacion: 0.000674
+Epoca 59/100 | Train: 0.000326 | Validacion: 0.000640
+Epoca 60/100 | Train: 0.000324 | Validacion: 0.000519
+Epoca 61/100 | Train: 0.000321 | Validacion: 0.000593
+Epoca 62/100 | Train: 0.000325 | Validacion: 0.000569
+Epoca 63/100 | Train: 0.000316 | Validacion: 0.000570
+Epoca 64/100 | Train: 0.000313 | Validacion: 0.000536
+Epoca 65/100 | Train: 0.000308 | Validacion: 0.000519
+Epoca 66/100 | Train: 0.000302 | Validacion: 0.000607
+Epoca 67/100 | Train: 0.000296 | Validacion: 0.000561
+Epoca 68/100 | Train: 0.000293 | Validacion: 0.000512
+Epoca 69/100 | Train: 0.000294 | Validacion: 0.000491
+Epoca 70/100 | Train: 0.000298 | Validacion: 0.000512
+Epoca 71/100 | Train: 0.000290 | Validacion: 0.000540
+Epoca 72/100 | Train: 0.000293 | Validacion: 0.000506
+Epoca 73/100 | Train: 0.000288 | Validacion: 0.000601
+Epoca 74/100 | Train: 0.000288 | Validacion: 0.000600
+Epoca 75/100 | Train: 0.000283 | Validacion: 0.000489
+Epoca 76/100 | Train: 0.000281 | Validacion: 0.000500
+Epoca 77/100 | Train: 0.000280 | Validacion: 0.000492
+Epoca 78/100 | Train: 0.000280 | Validacion: 0.000499
+Epoca 79/100 | Train: 0.000279 | Validacion: 0.000552
+Epoca 80/100 | Train: 0.000280 | Validacion: 0.000523
+Epoca 81/100 | Train: 0.000274 | Validacion: 0.000535
+Epoca 82/100 | Train: 0.000274 | Validacion: 0.000509
+Epoca 83/100 | Train: 0.000275 | Validacion: 0.000522
+Epoca 84/100 | Train: 0.000273 | Validacion: 0.000508
+Epoca 85/100 | Train: 0.000273 | Validacion: 0.000527
+Early stopping activado.
+
+============================================================
+EVALUACION FINAL LSTM
+============================================================
+Mejor epoca: 75
+
+AJUSTE:
+{'mae_kw': 66.892822265625, 'rmse_kw': 109.55097961425781, 'r2': 0.9997196793556213}
+
+VALIDACION:
+{'mae_kw': 96.12372589111328, 'rmse_kw': 144.7491455078125, 'r2': 0.9986468553543091}
+
+TEST:
+{'mae_kw': 101.20525360107422, 'rmse_kw': 156.41061401367188, 'r2': 0.9974093437194824}
+
+PERSISTENCIA EN TEST:
+{'mae_kw': 197.04832458496094, 'rmse_kw': 275.04461669921875, 'r2': 0.9919891357421875}
+
+Skill LSTM frente a persistencia en test: 0.4313
+
+Modelo pickle verificado correctamente.
+Archivo: /private/var/folders/m8/c89vwq4n567dtfzdmwnsjyw00000gn/T/aruba-hu38.GDxTPZ/models/lstm_final.pkl
+
+Metricas guardadas en: /private/var/folders/m8/c89vwq4n567dtfzdmwnsjyw00000gn/T/aruba-hu38.GDxTPZ/reports/metrics/lstm_final.json
+Predicciones guardadas en: /private/var/folders/m8/c89vwq4n567dtfzdmwnsjyw00000gn/T/aruba-hu38.GDxTPZ/reports/predictions/lstm_test_predictions.csv
+       52.56 real        48.93 user        22.17 sys
+           706936832  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               78802  page reclaims
+                7866  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                2828  voluntary context switches
+             3674437  involuntary context switches
+        403121852363  instructions retired
+        176924415454  cycles elapsed
+           610141816  peak memory footprint

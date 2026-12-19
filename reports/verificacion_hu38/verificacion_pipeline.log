@@ -1,0 +1,49 @@
+
+Ejecutando run_etl.py...
+15:20:28 INFO src.data.ingestion: Todas las 421584 lecturas tienen estación asociada
+15:20:29 INFO src.data.cleaning: RF-03: 107136 filas duplicadas eliminadas
+15:20:29 INFO src.data.cleaning: RF-03: picos explicados por lluvia (se conservan): {'visibility_km': 247}
+15:20:29 INFO src.data.cleaning: RF-03: picos IQR (k=3.0) anulados por variable: {'temperature_c': 0, 'humidity_pct': 0, 'wind_speed_kmh': 0, 'pressure_hpa': 0, 'visibility_km': 2} | filas en evento: 1574
+15:20:30 INFO src.data.cleaning: RF-03: 2 valores interpolados, 0 siguen en NaN
+15:20:30 WARNING src.data.cleaning: RF-03: columnas poco fiables según el EDA (no usar como feature principal): ['temperature_c', 'pressure_hpa']
+15:20:30 INFO run_etl: Guardado data/interim/clean.parquet: 314448 filas, 2026-04-01 02:00:00+00:00 -> 2026-07-01 01:35:00+00:00
+
+Ejecutando run_integracion_5min.py...
+15:20:31 INFO src.data.resampling: RF-02: ERA5 en (12.5, -70.0): 2185 horas de 2026-04-01 02:00:00+00:00 a 2026-07-01 02:00:00+00:00, sin huecos
+15:20:31 INFO src.data.demand: RF-02: sin serie real de demanda: perfil SINTÉTICO con media 121000 kW y pico 172000 kW
+Archivo final: /private/var/folders/m8/c89vwq4n567dtfzdmwnsjyw00000gn/T/aruba-hu38.GDxTPZ/data/processed/dataset_5min.parquet
+Filas: 314,448 | Estaciones: 12 | lecturas reales: 314,448
+Filas creadas por regularización temporal (sensores NaN): 0
+Duplicados (estación, fecha): 0
+Nulos ERA5 para viento y potencia: {'ws100_ms': 0, 'park_kw': 0}
+Potencia estimada: 0.00 a 22783.05 kW
+Demanda sintética: True
+IMPORTANTE: la potencia es un objetivo estimado a partir de ERA5, no una medida real. No utilizar variables derivadas del mismo cálculo como features de un modelo evaluado contra park_kw sin declararlo.
+
+Ejecutando run_features.py...
+15:20:37 INFO src.feature.build: HU-71: 314448 filas del ETL -> 26204 instantes (0 huecos en la rejilla de 5min)
+15:20:37 INFO src.feature.targets: Objetivos y_t5, y_t10, y_t15, y_t20 creados sobre 26204 instantes (0 huecos en la rejilla de 5min).
+15:20:37 INFO src.feature.build: HU-71: eliminadas 16 filas sin historia suficiente (lags/ventanas) o sin objetivo; quedan 26188
+15:20:37 INFO src.feature.build: HU-71: train 20947, test 5238 (3 filas del hueco de 15 min entre ambos, descartadas)
+15:20:37 INFO run_features: Guardado data/processed/dataset_modelado.parquet: 26185 filas x 55 features
+15:20:37 INFO run_features: Corte train/test: 2026-06-12T20:50:00+00:00 (train 20947, test 5238) -> reports/metrics/split.json
+
+Pipeline ETL completado correctamente.
+       14.59 real         6.71 user         1.32 sys
+          1389707264  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              246974  page reclaims
+                1454  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                1574  voluntary context switches
+                4618  involuntary context switches
+           267279378  instructions retired
+           129126415  cycles elapsed
+             9159088  peak memory footprint

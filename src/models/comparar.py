@@ -31,8 +31,10 @@ def _configuracion(fila, max_len=90):
     return texto if len(texto) <= max_len else texto[: max_len - 1] + "…"
 
 
-def _tamano_pkl_mb(modelo, carpeta_modelos):
-    ruta = Path(carpeta_modelos) / f"{modelo}.pkl"
+def _tamano_pkl_mb(modelo, carpeta_modelos, archivo=None):
+    """Tamaño en MB de `<carpeta_modelos>/<archivo>` (por defecto `<modelo>.pkl`); NaN si no existe."""
+    nombre = archivo if isinstance(archivo, str) and archivo else f"{modelo}.pkl"
+    ruta = Path(carpeta_modelos) / nombre
     return round(ruta.stat().st_size / 1e6, 3) if ruta.is_file() else np.nan
 
 
@@ -63,7 +65,8 @@ def tabla_comparativa(carpeta_metricas="reports/metrics", carpeta_modelos="model
     })
     t["gap_rmse"] = t["rmse_test"] - t["rmse_train"]
     t["gap_pct"] = 100 * t["gap_rmse"] / t["rmse_train"].replace(0, np.nan)
-    t["pkl_mb"] = [_tamano_pkl_mb(x, carpeta_modelos) for x in t["modelo"]]
+    archivos = m["archivo_modelo"] if "archivo_modelo" in m.columns else [None] * len(m)
+    t["pkl_mb"] = [_tamano_pkl_mb(x, carpeta_modelos, a) for x, a in zip(t["modelo"], archivos)]
     return t[COLUMNAS_TABLA].sort_values("rmse_test").reset_index(drop=True)
 
 
@@ -96,7 +99,8 @@ def ranking(tabla):
     cand = tabla[(tabla["skill"] > 0) & ~tabla.apply(_es_persistencia, axis=1)].copy()
     if cand.empty:
         return cand
-    cand["coste_s"] = cand["t_entrenamiento_s"] + cand["t_prediccion_ms"] / 1000
+    # Si un modelo no midió el tiempo de predicción cuenta solo el de entrenamiento.
+    cand["coste_s"] = cand["t_entrenamiento_s"] + cand["t_prediccion_ms"].fillna(0) / 1000
     r = pd.DataFrame({"modelo": cand["modelo"]})
     r["pos_gap"] = cand["gap_rmse"].abs().rank(method="min")
     r["pos_cv_std"] = cand["cv_rmse_std"].rank(method="min")

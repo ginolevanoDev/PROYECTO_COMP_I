@@ -26,6 +26,12 @@ es la línea base: un modelo solo es útil si la mejora.
 
 ## 5.3 Selección del mejor modelo
 
+Aunque Gradient Boosting obtiene el menor RMSE global de test,
+MLP presenta el menor MAE durante las rampas: 177,85 kW frente
+a 184,81 kW de Gradient Boosting. Por tanto, el modelo preferido
+puede depender de la importancia que se dé a los cambios rápidos
+de potencia.
+
 **Modelo elegido: modelo_2_gbm.**
 - **Métricas de test.** RMSE de 115.7 kW frente a 275.0 kW de la persistencia: una mejora del 57.9%. MAE 56.0 kW, R² 0.9986 y MAE en rampas 184.8 kW.
 - **Generalización.** Gap entre train y test de 35.2 kW (44 % del RMSE de train) y desviación de 15.8 kW en la validación cruzada temporal.
@@ -41,5 +47,10 @@ es la línea base: un modelo solo es útil si la mejora.
 
 ## 5.5 Limitación
 
-`park_kw` sale de ERA5 horario interpolado a 5 minutos, así que la serie es muy suave y fácil de extrapolar. Favorece
-a todos los modelos por igual y no cambia la comparación, pero con potencia medida los errores serían mayores.
+La potencia objetivo se estima a partir de ERA5 horario interpolado
+a cinco minutos. Esta interpolación puede incorporar información
+de la hora siguiente, lo que limita la interpretación de los resultados
+como predicción en tiempo real. Su efecto puede variar entre modelos;
+no se ha demostrado que conserve su clasificación. Es necesario
+validar los resultados con producción medida y datos disponibles
+en el instante de predicción.

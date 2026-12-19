@@ -1,0 +1,57 @@
+{
+  "metodo": "TimeSeriesSplit",
+  "n_splits": 5,
+  "gap": 3,
+  "folds": [
+    {
+      "fold": 1,
+      "filas_ajuste": 3489,
+      "filas_validacion": 3491,
+      "ajuste_inicio": "2026-04-01T03:00:00+00:00",
+      "ajuste_fin": "2026-04-13T05:40:00+00:00",
+      "validacion_inicio": "2026-04-13T06:00:00+00:00",
+      "validacion_fin": "2026-04-25T08:50:00+00:00",
+      "hueco_min": 20.0
+    },
+    {
+      "fold": 2,
+      "filas_ajuste": 6980,
+      "filas_validacion": 3491,
+      "ajuste_inicio": "2026-04-01T03:00:00+00:00",
+      "ajuste_fin": "2026-04-25T08:35:00+00:00",
+      "validacion_inicio": "2026-04-25T08:55:00+00:00",
+      "validacion_fin": "2026-05-07T11:45:00+00:00",
+      "hueco_min": 20.0
+    },
+    {
+      "fold": 3,
+      "filas_ajuste": 10471,
+      "filas_validacion": 3491,
+      "ajuste_inicio": "2026-04-01T03:00:00+00:00",
+      "ajuste_fin": "2026-05-07T11:30:00+00:00",
+      "validacion_inicio": "2026-05-07T11:50:00+00:00",
+      "validacion_fin": "2026-05-19T14:40:00+00:00",
+      "hueco_min": 20.0
+    },
+    {
+      "fold": 4,
+      "filas_ajuste": 13962,
+      "filas_validacion": 3491,
+      "ajuste_inicio": "2026-04-01T03:00:00+00:00",
+      "ajuste_fin": "2026-05-19T14:25:00+00:00",
+      "validacion_inicio": "2026-05-19T14:45:00+00:00",
+      "validacion_fin": "2026-05-31T17:35:00+00:00",
+      "hueco_min": 20.0
+    },
+    {
+      "fold": 5,
+      "filas_ajuste": 17453,
+      "filas_validacion": 3491,
+      "ajuste_inicio": "2026-04-01T03:00:00+00:00",
+      "ajuste_fin": "2026-05-31T17:20:00+00:00",
+      "validacion_inicio": "2026-05-31T17:40:00+00:00",
+      "validacion_fin": "2026-06-12T20:30:00+00:00",
+      "hueco_min": 20.0
+    }
+  ]
+}

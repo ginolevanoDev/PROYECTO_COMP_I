@@ -1,0 +1,37 @@
+{
+  "modelo": "modelo_1_mlp",
+  "tipo": "desde cero",
+  "hiperparametros": {
+    "alpha": 0.007286653737491046,
+    "batch_size": 256,
+    "hidden_layer_sizes": [
+      64
+    ],
+    "learning_rate_init": 0.0001,
+    "max_iter": 200,
+    "activation": "relu",
+    "solver": "adam",
+    "epocas_entrenadas": 181
+  },
+  "train": {
+    "rmse": 82.40580101172199,
+    "mae": 41.614279703753255,
+    "r2": 0.9998260860550728,
+    "mae_rampas": 137.11483619033444
+  },
+  "test": {
+    "rmse": 118.97209872511586,
+    "mae": 61.593559609873665,
+    "r2": 0.9985011332339472,
+    "mae_rampas": 177.84827572674715
+  },
+  "cv": {
+    "rmse_media": 91.03686422764176,
+    "rmse_std": 16.019332975055498
+  },
+  "skill_vs_persistencia": 0.5674443644227323,
+  "tiempo_entrenamiento_s": 6.320693017999929,
+  "tiempo_prediccion_ms": 3.8497549999192415,
+  "n_features": 55,
+  "observaciones": "MLPIncremental (src/models/mlp.py): MLPRegressor (ReLU, Adam, L2) con StandardScaler dentro, que predice el cambio de potencia en 15 min (objetivo escalado) y lo suma a la potencia actual; sin parada temprana aleatoria (épocas buscadas como hiperparámetro); búsqueda aleatoria de 30 combinaciones con TimeSeriesSplit(5, gap=3). Para cargar el .pkl hace falta poder importar src.models.mlp."
+}

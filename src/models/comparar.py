@@ -119,14 +119,39 @@ def sugerir_ganador(tabla):
     r = ranking(tabla)
     return None if r.empty else str(r.iloc[0]["modelo"])
 
-
 def cargar_predicciones(carpeta="reports/predictions", split="test"):
-    """Un DataFrame por modelo con timestamp, y_true e y_pred del `split` indicado."""
+    """Carga las predicciones y excluye los archivos auxiliares de HU-37."""
     salida = {}
+    requeridas = {"timestamp", "y_true", "y_pred", "split"}
+
     for ruta in sorted(Path(carpeta).glob("*.parquet")):
+        # El contexto y la copia de LSTM de HU-37 son auxiliares.
+        if ruta.stem.startswith("hu37_"):
+            continue
+
         df = pd.read_parquet(ruta)
-        df = df[df["split"] == split]
-        salida[ruta.stem] = df[["timestamp", "y_true", "y_pred"]].reset_index(drop=True)
+
+        faltan = requeridas - set(df.columns)
+        if faltan:
+            raise ValueError(
+                f"{ruta.name}: faltan columnas {sorted(faltan)}"
+            )
+
+        df = df.loc[
+            df["split"] == split,
+            ["timestamp", "y_true", "y_pred"],
+        ].copy()
+
+        if df.empty:
+            raise ValueError(
+                f"{ruta.name}: no contiene predicciones de {split}."
+            )
+
+        salida[ruta.stem] = df.reset_index(drop=True)
+
+    if not salida:
+        raise ValueError(f"No hay predicciones en {carpeta}")
+
     return salida
 
 

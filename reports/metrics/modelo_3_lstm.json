@@ -1,0 +1,34 @@
+{
+  "modelo": "modelo_3_lstm",
+  "tipo": "red recurrente (LSTM)",
+  "hiperparametros": {
+    "ventana": 12,
+    "unidades": 32,
+    "capas": 1,
+    "lr": 0.001,
+    "batch_size": 128,
+    "mejor_epoca": 75
+  },
+  "train": {
+    "rmse": 109.55101013183594,
+    "mae": 66.89286804199219,
+    "r2": 0.9997196793556213,
+    "mae_rampas": null
+  },
+  "test": {
+    "rmse": 156.41060917529632,
+    "mae": 101.2052213103125,
+    "r2": 0.9974093711386292,
+    "mae_rampas": 264.9922656601782
+  },
+  "cv": {
+    "rmse_media": null,
+    "rmse_std": null
+  },
+  "skill_vs_persistencia": 0.43132641024373897,
+  "tiempo_entrenamiento_s": 118.3000979999997,
+  "tiempo_prediccion_ms": null,
+  "n_features": null,
+  "archivo_modelo": "lstm_final.pkl",
+  "observaciones": "LSTM de PyTorch (src/models/lstm.py), ventana de 12 pasos de 5 min. Adaptado de lstm_final.json y lstm_test_predictions.csv. No tiene validación cruzada temporal: usó una validación cronológica propia (RMSE 144.7 kW), y su 'train' es el conjunto de ajuste, sin la parte de validación. El .pkl es un PredictorLSTM (no el diccionario de export.py): necesita torch y ventanas de 12 instantes, no una fila de variables."
+}

@@ -1,0 +1,26 @@
+{
+  "modelo": "persistencia",
+  "tipo": "referencia",
+  "hiperparametros": {},
+  "train": {
+    "rmse": 207.93770589459857,
+    "mae": 143.4922999662743,
+    "r2": 0.998892648922878,
+    "mae_rampas": 669.3980170052611
+  },
+  "test": {
+    "rmse": 275.0446160904631,
+    "mae": 197.04833025203027,
+    "r2": 0.9919891411247628,
+    "mae_rampas": 683.6881292895333
+  },
+  "cv": {
+    "rmse_media": null,
+    "rmse_std": null
+  },
+  "skill_vs_persistencia": 0.0,
+  "tiempo_entrenamiento_s": 0.0,
+  "tiempo_prediccion_ms": 0.0,
+  "n_features": 1,
+  "observaciones": "Línea base: predice y(t+15) = potencia actual (f_park_kw_lag0). Sin parámetros, así que no tiene validación cruzada. Regenerada desde dataset_modelado con el mismo corte que la HU-31."
+}

@@ -126,7 +126,8 @@ Comprobaciones que pedía la tarjeta:
 
 - Cuando t y t+15 caen en el mismo tramo horario, el MAE es de 30,5 kW de media. Cuando cambia el tramo (:00, :50 y :55) sube a 132,1 kW, y a las :00 el modelo no mejora a la persistencia: el nuevo tramo depende de un valor horario de ERA5 que todavía no se conoce.
 - Por eso 19 de los 20 peores instantes del test (`top_errores` en el notebook) caen en hora en punto, y el otro a las :55.
-- **Consecuencia:** el error de test está por debajo del que se obtendría con potencia medida cada 5 minutos (SCADA). Con datos reales, la ventaja sobre la persistencia sería menor. Afecta a todos los modelos por igual, así que no cambia la comparación.
+
+- **Consecuencia:** las métricas describen la predicción de una potencia estimada a partir de ERA5 interpolado. No permiten determinar qué error se obtendría con producción medida ni asegurar que la interpolación afecta por igual a todos los modelos o mantiene su clasificación.
 
 **Otras limitaciones**
 

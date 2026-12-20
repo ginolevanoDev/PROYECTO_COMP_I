@@ -125,7 +125,8 @@ El MLP final mejora a la persistencia en los cinco folds. La búsqueda redujo so
 
 - Con t y t+15 en el mismo tramo horario, el MAE medio es de 37,5 kW. Cuando cambia el tramo (:00, :50 y :55) sube a 133,7 kW, y a las :00 el modelo no mejora a la persistencia: el nuevo tramo depende de un valor horario de ERA5 que todavía no se conoce.
 - Por eso **18 de los 20 peores instantes del test caen en hora en punto** y los otros 2 a las :55 (tabla `top_errores` del notebook). Son cambios bruscos de pendiente que ningún dato hasta t anticipa.
-- **Consecuencia:** el error de test es menor del que se obtendría con potencia medida cada 5 minutos (SCADA). Afecta a todos los modelos por igual, así que no cambia la comparación.
+
+- **Consecuencia:** las métricas describen la predicción de una potencia estimada a partir de ERA5 interpolado. No permiten determinar qué error se obtendría con producción medida ni asegurar que la interpolación afecta por igual a todos los modelos o mantiene su clasificación.
 
 **Otras limitaciones**
 

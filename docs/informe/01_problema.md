@@ -68,4 +68,36 @@ El dataset de modelado (`data/processed/dataset_modelado.parquet`, HU-71) tiene 
 
 ## 1.6 Limitación que hay que declarar
 
-`park_kw` sale de ERA5 horario, interpolado linealmente a 5 minutos. El valor de un instante intermedio ya contiene parte de la hora siguiente, lo que hace la serie muy suave y fácil de extrapolar. Favorece a todos los modelos por igual y no cambia la comparación, pero con potencia medida (SCADA) los errores serían mayores.
+La potencia objetivo se estima mediante ERA5 horario interpolado
+a cinco minutos. Los valores intermedios pueden incorporar
+información de la hora siguiente, lo que limita la interpretación
+de los resultados como predicción en tiempo real.
+
+No se ha demostrado que esta interpolación afecte por igual
+a todos los modelos ni que conserve su clasificación. El error
+con producción medida deberá evaluarse con datos de ese tipo.
+
+## 1.7 Umbrales de alerta y criterio operativo
+
+El requisito RF-13 establece una alerta cuando la potencia
+predicha a 15 minutos sea inferior a 500 kW por turbina.
+Este alcance figura confirmado por la profesora el 27/10/2026
+en la configuración y el plan del proyecto.
+
+Es un umbral operativo definido para el proyecto, no un valor
+seleccionado para minimizar el error de los modelos. Su aplicación
+debe respetar la unidad por turbina; no debe compararse directamente
+con la potencia total del parque.
+
+Como criterio complementario, RF-08 propone calcular el percentil
+15 (P15) de la potencia utilizando exclusivamente datos de
+entrenamiento. Esto permitiría identificar niveles bajos respecto
+a la distribución histórica sin utilizar información del test.
+El valor numérico, su cálculo y su validación operativa no se
+acreditan en este informe y quedan pendientes de HU-29.
+
+Estos criterios son distintos del umbral de rampas utilizado
+en el análisis de errores: un cambio absoluto superior a
+500 kW en la potencia total del parque entre t y t+15 minutos.
+La rampa mide una variación; la alerta por turbina establece
+un nivel mínimo de potencia.

@@ -263,27 +263,30 @@ sin repetir el entrenamiento.
 El notebook ejecutado y su registro se conservan en
 reports/verificacion_hu38/.
 
-## 7.9 Verificaciones pendientes
+## 7.9 Estado de integración y verificaciones pendientes
 
-- Guardar en el repositorio las evidencias de las verificaciones.
-- Incorporar las dependencias necesarias para ejecutar notebooks
-  y actualizar requirements-lock.txt.
-- Completar las instrucciones y ejemplos del README.
-- Añadir y ejecutar el ejemplo de carga y predicción en el
-  notebook LSTM.
-- Comprobar el proceso desde un clon nuevo de GitHub,
-  una vez integrados los cambios.
-- Ejecutar el notebook comparativo cuando esté disponible.
+Las comprobaciones de reproducibilidad realizadas se describen
+en el apartado 7.8. La repetibilidad de LSTM, MLP y Gradient
+Boosting ya está comprobada entre dos ejecuciones en el entorno
+descrito en ese apartado.
 
-La repetibilidad de LSTM, MLP y Gradient Boosting ya está
-comprobada entre dos ejecuciones en el entorno descrito
-en el apartado 7.8.
+El notebook comparativo de HU-36 se ejecutó correctamente
+con Python 3.13 durante la revisión. Se comprobaron 5.238
+instantes comunes para MLP, Gradient Boosting, LSTM y persistencia,
+sin cambios en las métricas de la comparativa original. La
+comparación conjunta y la selección del mejor modelo se documentan
+por separado en HU-36.
 
-La comparación conjunta y la selección del mejor modelo
-corresponden a HU-36 y se documentan por separado.
+Pendientes antes del cierre de HU-38 y de la versión de entrega:
 
-El cierre de HU-38 requiere completar las verificaciones
-pendientes y la revisión e integración de los cambios.
+- Confirmar la incorporación a la rama integrada de las
+  dependencias, instrucciones y evidencias preparadas en HU-38
+  (incluyendo `requirements-lock.txt`, ejemplos del README y
+  el flujo de carga/predicción en el notebook LSTM).
+- Comprobar el proceso desde un clon nuevo de GitHub de la
+  versión integrada (las pruebas sobre ramas o copias locales
+  no sustituyen esa comprobación final).
+- Completar la revisión e integración del equipo.
 
 ## 7.10 Limitaciones
 La variable objetivo representa potencia estimada mediante

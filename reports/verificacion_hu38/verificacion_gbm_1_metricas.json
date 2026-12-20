@@ -1,0 +1,33 @@
+{
+  "modelo": "modelo_2_gbm",
+  "tipo": "desde cero",
+  "hiperparametros": {
+    "min_samples_leaf": 100,
+    "max_leaf_nodes": 15,
+    "max_iter": 200,
+    "max_depth": 8,
+    "learning_rate": 0.03,
+    "l2_regularization": 10.0
+  },
+  "train": {
+    "rmse": 80.57151570050242,
+    "mae": 35.454165386232944,
+    "r2": 0.999833742248332,
+    "mae_rampas": 143.73432096482978
+  },
+  "test": {
+    "rmse": 115.7404994897177,
+    "mae": 55.95961791523192,
+    "r2": 0.9985814537855434,
+    "mae_rampas": 184.80852264967774
+  },
+  "cv": {
+    "rmse_media": 86.63058448684748,
+    "rmse_std": 15.815700487429016
+  },
+  "skill_vs_persistencia": 0.5791937281489987,
+  "tiempo_entrenamiento_s": 0.8346887090010568,
+  "tiempo_prediccion_ms": 13.371917004405987,
+  "n_features": 55,
+  "observaciones": "GradientBoostingIncremental (src/models/gbm.py): HistGradientBoostingRegressor que predice el cambio de potencia en 15 min y lo suma a la potencia actual; sin parada temprana; búsqueda aleatoria de 40 combinaciones con TimeSeriesSplit(5, gap=3). Para cargar el .pkl hace falta poder importar src.models.gbm. Importancia de variables en reports/metrics/importancia_variables.csv."
+}

@@ -2,9 +2,13 @@
 
 ## Estado actual del proyecto
 
-Se ha desarrollado y ejecutado un pipeline ETL para la preparación de datos meteorológicos y energéticos de Aruba, con el objetivo de obtener un dataset integrado, depurado y preparado para comenzar posteriormente el modelado mediante Machine Learning.
+El proyecto prepara e integra datos meteorológicos de Aruba y utiliza modelos de Machine Learning para anticipar la potencia eólica estimada del parque con 15 minutos de antelación.
 
-El proceso incluye la ingesta, limpieza, integración con datos meteorológicos ERA5, remuestreo temporal a 5 minutos, estimación de potencia eólica y generación del dataset procesado.
+Se han implementado y entrenado tres modelos: MLP, Gradient Boosting
+y LSTM. Se evalúan frente a una referencia de persistencia.
+
+La potencia utilizada es una estimación basada en datos meteorológicos
+y curvas de aerogeneradores; no corresponde a producción eléctrica medida.
 
 ## 1. Trabajo realizado
 
@@ -60,8 +64,8 @@ El proyecto dispone de un comando para ejecutar el proceso completo de ingesta, 
 
 ### Requisitos
 
-- Python 3.11.
-- Dependencias especificadas en `requirements.txt`.
+- Python 3.13.7: versión comprobada en macOS.
+- Dependencias con versiones exactas en `requirements-lock.txt`.
 - Archivos originales disponibles en las rutas configuradas.
 
 ### Instalación
@@ -69,9 +73,9 @@ El proyecto dispone de un comando para ejecutar el proceso completo de ingesta, 
 Desde la raíz del repositorio:
 
 ```bash
-python3.11 -m venv .venv311
-source .venv311/bin/activate
-python -m pip install -r requirements.txt
+python3.13 -m venv .venv313
+source .venv313/bin/activate
+python -m pip install -r requirements-lock.txt
 ```
 
 En Windows debe utilizarse el comando de activación correspondiente al entorno virtual.
@@ -85,13 +89,14 @@ python scripts/run_pipeline.py
 Este comando ejecuta:
 
 1. `scripts/run_etl.py`: carga y limpieza de estaciones y lecturas.
-2. `scripts/run_integracion_5min.py`: integración meteorológica, estimación de potencia y generación del dataset final.
+2. `scripts/run_integracion_5min.py`: integración meteorológica y estimación de potencia.
+3. `scripts/run_features.py`: creación de variables predictoras, objetivos futuros y dataset de modelado.
 
 Los resultados se guardan en:
-
 ```text
 data/interim/clean.parquet
 data/processed/dataset_5min.parquet
+data/processed/dataset_modelado.parquet
 ```
 
 ## 3. Dataset final
@@ -116,27 +121,31 @@ El archivo resultante es:
 
 ## 4. Preparación para Machine Learning
 
-Se ha implementado una función de división cronológica en:
+A partir del dataset integrado se construye una serie con una fila
+por instante, con frecuencia de 5 minutos.
 
-`src/models/split.py`
+Se generan variables de valores anteriores (lags), estadísticas de
+ventanas temporales y variables de calendario. El objetivo principal
+es predecir la potencia estimada 15 minutos después (`y_t15`).
 
-La estrategia utiliza aproximadamente:
+El archivo `data/processed/dataset_modelado.parquet` contiene
+26.185 filas y 55 variables predictoras, además de objetivos y
+columnas auxiliares.
 
-- 80 % de las fechas para entrenamiento.
-- 20 % de las fechas para prueba.
-- Separación temporal para un horizonte de predicción de 15 minutos.
-- Conservación de las 12 estaciones en ambos conjuntos.
+La división respeta el orden temporal:
 
-Resultados de la comprobación:
-
-| Conjunto | Registros |
+| Conjunto | Instantes |
 |---|---:|
-| Entrenamiento | 251.520 |
-| Prueba | 62.892 |
+| Entrenamiento | 20.947 |
+| Prueba | 5.238 |
 
-La función establece la división temporal. La construcción definitiva de la variable objetivo futura y el entrenamiento de modelos quedan para la fase de modelado.
+Se excluyen tres filas entre ambos conjuntos como separación temporal
+de 15 minutos. La información de la división se guarda en
+`reports/metrics/split.json`.
 
-Debe evitarse utilizar variables que calculan directamente `park_kw` como predictores de ese mismo objetivo sin justificarlo, para prevenir una evaluación engañosa.
+El ajuste de hiperparámetros utiliza validación temporal dentro del
+periodo de entrenamiento. El conjunto de test se reserva para la
+evaluación final.
 
 ## 5. EDA
 
@@ -158,7 +167,7 @@ Para ejecutar las pruebas:
 python -m pytest tests/ -v
 ```
 
-**Última ejecución comprobada: 57 pruebas superadas.**
+**Última ejecución comprobada: 132 pruebas superadas, sin fallos ni omisiones, en macOS con Python 3.13.7.**
 
 Las pruebas cubren la ingesta, limpieza, integración de fuentes, validaciones meteorológicas y cálculos de potencia.
 
@@ -203,19 +212,14 @@ git status
 
 Los cambios deben integrarse mediante el flujo de ramas y Pull Requests establecido por el equipo.
 
-## 9. Próximos pasos
+## 9. Verificación pendiente de la entrega de modelos
 
-El dataset se encuentra preparado para iniciar la fase posterior de modelado.
-
-Las siguientes tareas previstas son:
-
-- Completar las variables *lag* y las variables objetivo futuras.
-- Entrenar modelos de regresión para predicción a 15 minutos.
-- Evaluar los modelos mediante RMSE y R².
-- Comparar los resultados con un modelo de persistencia.
-- Evaluar las limitaciones derivadas del uso de potencia estimada y demanda sintética.
-
-
+- Completar la comparación conjunta y justificar la selección del modelo.
+- Consolidar el informe de esta entrega.
+- Completar los ejemplos de carga y predicción de los modelos exportados.
+- Comprobar la ejecución completa en un entorno limpio.
+- Repetir los entrenamientos y comparar sus métricas.
+- Registrar los tiempos de ejecución y el consumo de memoria.
 
 ## Aplicación Streamlit (HU-40)
 
@@ -286,14 +290,11 @@ un aviso y no intenta realizar la predicción.
 
 El formulario utiliza tres variables provisionales.
 
-Cuando el equipo termine el modelo definitivo de Machine
-Learning, será necesario adaptar los campos y su orden
-al vector de entrada real del modelo.
+Para integrar uno de los modelos entrenados en la aplicación,
+será necesario adaptar los campos y su orden a las variables
+de entrada del modelo seleccionado.
 
 Las predicciones del modo de prueba no son reales.
-
-
-
 
 ## Sprint 3 - HU-31 y HU-42
 
@@ -416,7 +417,7 @@ Se ha medido el tiempo de cálculo de una predicción con el modelo provisional 
 - Está pendiente integrar el modelo predictivo definitivo y sus variables de entrada.
 - El requisito de respuesta máxima de 2 segundos deberá comprobarse de nuevo con el modelo definitivo y el funcionamiento completo de la aplicación.
 
-### Validación general del Sprint 3
+### Validación histórica de HU-31 y HU-42
 
 Se ha ejecutado la batería completa de pruebas del proyecto mediante:
 
@@ -548,3 +549,81 @@ El modelo exportado se ha cargado satisfactoriamente desde un proceso independie
 **Estado de la HU-70:**
 
 La implementación, búsqueda de hiperparámetros, evaluación, generación de gráficos y exportación del modelo están realizadas. La integración con los demás modelos predictivos y la aplicación principal es una tarea independiente que debe coordinarse con el equipo.
+
+
+## Entrega 2: Modelos — entorno verificado
+
+### Orden de ejecución
+
+Después de instalar las dependencias y descargar los datos:
+
+1. Ejecutar `python scripts/run_pipeline.py`.
+2. Ejecutar todas las celdas de `notebooks/modelo_1_mlp.ipynb`.
+3. Ejecutar todas las celdas de `notebooks/modelo_2_gbm.ipynb`.
+4. Entrenar la LSTM con `python scripts/evaluar_lstm_final.py`.
+5. Generar sus gráficos con `python scripts/graficos_lstm.py`.
+6. Ejecutar todas las celdas de `notebooks/modelo_3_lstm.ipynb`.
+7. Ejecutar el notebook comparativo de HU-36 cuando esté disponible.
+
+Los notebooks deben utilizar el entorno donde se instalaron
+las dependencias. Los entrenamientos pueden sobrescribir
+modelos y resultados.
+
+### Modelos exportados
+
+| Archivo | Modelo | Entrada | Objetivo |
+|---|---|---|---|
+| `models/modelo_1_mlp.pkl` | MLP | 55 variables | Potencia estimada a 15 minutos |
+| `models/modelo_2_gbm.pkl` | Gradient Boosting | 55 variables | Potencia estimada a 15 minutos |
+| `models/lstm_final.pkl` | LSTM | 12 registros con 6 variables | Potencia estimada a 15 minutos |
+
+### Ejemplo de carga y predicción
+
+Desde la raíz del repositorio:
+
+```python
+import pandas as pd
+from src.models.export import predecir
+
+datos = pd.read_parquet("data/processed/dataset_modelado.parquet")
+ejemplo = datos.loc[datos["split"] == "test"].head(5)
+
+for nombre in ["modelo_1_mlp", "modelo_2_gbm"]:
+    print(nombre, predecir(f"models/{nombre}.pkl", ejemplo))
+```
+
+La LSTM requiere PyTorch y el módulo `src.models.lstm`.
+Su formato de carga es diferente: el ejemplo completo y ejecutado
+está en `notebooks/modelo_3_lstm.ipynb`.
+
+Las instrucciones detalladas y las verificaciones realizadas
+están en [Exportación y uso](docs/informe/07_exportacion_y_uso.md).
+Las evidencias se conservan en `reports/verificacion_hu38/`.
+
+Se han ejecutado las comprobaciones en macOS con Python 3.13.7,
+utilizando el entorno virtual .venv313.
+
+Las versiones exactas de las dependencias están recogidas en
+requirements-lock.txt.
+
+### Instalación del entorno
+
+    python3.13 -m venv .venv313
+    source .venv313/bin/activate
+    python -m pip install -r requirements-lock.txt
+
+### Comprobaciones realizadas
+
+Se generó el dataset de modelado mediante:
+
+    python scripts/run_features.py
+
+Después se ejecutaron las pruebas:
+
+    python -m pytest tests/ -q -rs
+
+Resultado: 132 pruebas superadas, sin fallos ni pruebas omitidas.
+Se repitieron las pruebas con el mismo resultado.
+
+Esta comprobación verifica las pruebas automatizadas.
+La reproducción completa del entrenamiento se verifica por separado.

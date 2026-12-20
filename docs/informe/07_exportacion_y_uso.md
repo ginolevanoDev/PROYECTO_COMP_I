@@ -266,20 +266,27 @@ reports/verificacion_hu38/.
 ## 7.9 Estado de integración y verificaciones pendientes
 
 Las comprobaciones de reproducibilidad realizadas se describen
-en el apartado 7.8. Las dependencias, instrucciones y evidencias
-se prepararon en la rama de HU-38; su incorporación a la versión
-de entrega debe confirmarse al integrar las ramas.
+en el apartado 7.8. La repetibilidad de LSTM, MLP y Gradient
+Boosting ya está comprobada entre dos ejecuciones en el entorno
+descrito en ese apartado.
 
 El notebook comparativo de HU-36 se ejecutó correctamente
 con Python 3.13 durante la revisión. Se comprobaron 5.238
 instantes comunes para MLP, Gradient Boosting, LSTM y persistencia,
-sin cambios en las métricas de la comparativa original.
+sin cambios en las métricas de la comparativa original. La
+comparación conjunta y la selección del mejor modelo se documentan
+por separado en HU-36.
 
-Queda pendiente comprobar el proceso desde un clon nuevo
-de GitHub de la versión integrada y completar la revisión
-del equipo. Las pruebas sobre ramas o copias locales no
-sustituyen esa comprobación final.
+Pendientes antes del cierre de HU-38 y de la versión de entrega:
 
+- Confirmar la incorporación a la rama integrada de las
+  dependencias, instrucciones y evidencias preparadas en HU-38
+  (incluyendo `requirements-lock.txt`, ejemplos del README y
+  el flujo de carga/predicción en el notebook LSTM).
+- Comprobar el proceso desde un clon nuevo de GitHub de la
+  versión integrada (las pruebas sobre ramas o copias locales
+  no sustituyen esa comprobación final).
+- Completar la revisión e integración del equipo.
 
 ## 7.10 Limitaciones
 La variable objetivo representa potencia estimada mediante
